@@ -44,17 +44,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         DispatchQueue.main.async { if let menu = self.statusItem.menu { self.build(menu) } }
     }
 
+    let menuWidth: CGFloat = 300  // the menu keeps this width whatever it shows
+
     func build(_ menu: NSMenu) {
         menu.removeAllItems()
+        menu.minimumWidth = menuWidth
         menu.addItem(viewItem(header()))
         if !AXIsProcessTrusted() {
-            let warn = item("Allow PhoneDeck to control your Mac…", #selector(openAccessibility))
+            let warn = item("Allow control of your Mac…", #selector(openAccessibility))
             warn.image = NSImage(systemSymbolName: "exclamationmark.triangle.fill", accessibilityDescription: "Needs permission")
             warn.toolTip = "Buttons on the phone can't press keys until this is allowed"
             menu.addItem(warn)
         }
         if firewallBlocksPhones() {
-            let warn = item("Allow your phone to connect…", #selector(allowThroughFirewall))
+            let warn = item("Allow phones to connect…", #selector(allowThroughFirewall))
             warn.image = NSImage(systemSymbolName: "exclamationmark.triangle.fill", accessibilityDescription: "Needs permission")
             warn.toolTip = "The macOS firewall is blocking phones until PhoneDeck is allowed"
             menu.addItem(warn)
@@ -62,17 +65,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let url = url, server != nil {
             menu.addItem(viewItem(qrView(url)))
             menu.addItem(NSMenuItem(title: "Scan with your phone's camera", action: nil, keyEquivalent: ""))
-            let link = NSMenuItem(title: url, action: #selector(copyLink), keyEquivalent: "c")
-            link.target = self
-            link.toolTip = "Click to copy the link"
+            let link = item("Copy link", #selector(copyLink), key: "c")  // the link itself isn't shown
+            link.toolTip = "Copies the link to open on your phone"
             menu.addItem(link)
             menu.addItem(.separator())
             let phones = connectedPhones()
             menu.addItem(NSMenuItem(title: phones.isEmpty ? "No phone connected" : "Connected phones",
                                     action: nil, keyEquivalent: ""))
             for phone in phones {
-                let row = NSMenuItem(title: "\(phone["name"] ?? "Phone") · \(phone["ip"] ?? "") · since \(phone["since"] ?? "")",
-                                     action: nil, keyEquivalent: "")
+                let name = String((phone["name"] ?? "Phone").prefix(22))  // long names would widen the menu
+                let row = NSMenuItem(title: "\(name) · since \(phone["since"] ?? "")", action: nil, keyEquivalent: "")
+                row.toolTip = phone["ip"]
                 row.image = NSImage(systemSymbolName: "iphone", accessibilityDescription: "Phone")
                 menu.addItem(row)
                 let kick = item("Disconnect", #selector(disconnect(_:)))
@@ -103,15 +106,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func header() -> NSView {
-        let box = NSView(frame: NSRect(x: 0, y: 0, width: 260, height: 46))
+        let box = NSView(frame: NSRect(x: 0, y: 0, width: menuWidth, height: 46))
         let title = NSTextField(labelWithString: "PhoneDeck")
         title.font = .boldSystemFont(ofSize: 14)
-        title.frame = NSRect(x: 14, y: 22, width: 170, height: 18)
+        title.frame = NSRect(x: 14, y: 22, width: menuWidth - 90, height: 18)
         let sub = NSTextField(labelWithString: status)
         sub.font = .systemFont(ofSize: 11)
         sub.textColor = .secondaryLabelColor
-        sub.frame = NSRect(x: 14, y: 5, width: 180, height: 16)
-        let toggle = NSSwitch(frame: NSRect(x: 200, y: 11, width: 46, height: 24))
+        sub.frame = NSRect(x: 14, y: 5, width: menuWidth - 80, height: 16)
+        sub.lineBreakMode = .byTruncatingTail
+        let toggle = NSSwitch(frame: NSRect(x: menuWidth - 60, y: 11, width: 46, height: 24))
         toggle.state = wantOn ? .on : .off
         toggle.target = self
         toggle.action = #selector(toggled(_:))
@@ -124,12 +128,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let filter = CIFilter.qrCodeGenerator()
         filter.message = Data(text.utf8)
         filter.correctionLevel = "M"
-        let box = NSView(frame: NSRect(x: 0, y: 0, width: 260, height: 212))
+        let box = NSView(frame: NSRect(x: 0, y: 0, width: menuWidth, height: 212))
         if let ci = filter.outputImage?.transformed(by: CGAffineTransform(scaleX: 7, y: 7)) {
             let rep = NSCIImageRep(ciImage: ci)
             let image = NSImage(size: rep.size)
             image.addRepresentation(rep)
-            let view = NSImageView(frame: NSRect(x: 30, y: 6, width: 200, height: 200))
+            let view = NSImageView(frame: NSRect(x: (menuWidth - 200) / 2, y: 6, width: 200, height: 200))
             view.image = image
             view.imageScaling = .scaleProportionallyUpOrDown
             view.wantsLayer = true
