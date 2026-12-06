@@ -1,0 +1,5 @@
+aiohttp>=3.9
+qrcode>=7.4
+pycaw>=20240210 ; sys_platform == "win32"
+comtypes>=1.2 ; sys_platform == "win32"
+screen-brightness-control>=0.20 ; sys_platform == "win32"

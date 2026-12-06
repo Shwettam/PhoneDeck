@@ -1,0 +1,581 @@
+{
+  "default": {
+    "title": "Mac",
+    "columns": 4,
+    "buttons": [
+      { "label": "Spotlight", "app": "Spotlight", "icon": "search", "action": { "type": "keys", "keys": "cmd+space" } },
+      { "label": "Siri", "app": "Siri", "icon": "sparkles", "action": { "type": "open", "app": "Siri" } },
+      { "label": "Mission Control", "app": "Mission Control", "icon": "window", "action": { "type": "keys", "keys": "ctrl+up" } },
+      { "label": "Screenshot", "app": "Screenshot", "icon": "camera", "action": { "type": "keys", "keys": "cmd+shift+4" } },
+      { "label": "Screen Tools", "app": "Screenshot", "icon": "clapper", "action": { "type": "keys", "keys": "cmd+shift+5" } },
+      { "label": "Copy", "icon": "copy", "action": { "type": "keys", "keys": "cmd+c" } },
+      { "label": "Paste", "icon": "paste", "action": { "type": "keys", "keys": "cmd+v" } },
+      { "label": "Undo", "icon": "undo", "action": { "type": "keys", "keys": "cmd+z" } },
+      { "label": "Emoji", "icon": "smile", "action": { "type": "keys", "keys": "ctrl+cmd+space" } },
+      { "label": "Mute", "icon": "volume-x", "color": "#1f3a5f", "action": { "type": "volume", "direction": "mute" } },
+      { "label": "Settings", "app": "System Settings", "icon": "settings", "action": { "type": "open", "app": "System Settings" } },
+      { "label": "Apps", "app": "Apps", "icon": "apps", "color": "#3b2a5c", "action": { "type": "page", "to": "apps" } },
+      { "label": "Recent", "icon": "history", "color": "#3b2a5c", "action": { "type": "page", "to": "recent" } },
+      { "label": "Lock Mac", "icon": "lock", "color": "#5a1d22", "action": { "type": "keys", "keys": "ctrl+cmd+q" } },
+      { "label": "Quit App", "icon": "x", "color": "#5a1d22", "action": { "type": "quit" } },
+      { "slider": "volume", "label": "Volume", "icon": "volume" },
+      { "slider": "brightness", "label": "Brightness", "icon": "sun" }
+    ]
+  },
+
+  "pages": {
+    "recent": {
+      "title": "Recent apps",
+      "columns": 4,
+      "recentApps": true,
+      "buttons": []
+    },
+    "apps": {
+      "title": "Open an app",
+      "columns": 4,
+      "allApps": true,
+      "buttons": [
+        { "header": "Most used" },
+        { "label": "Safari", "app": "Safari", "action": [ { "type": "open", "app": "Safari" }, { "type": "back" } ] },
+        { "label": "Google Chrome", "app": "Google Chrome", "action": [ { "type": "open", "app": "Google Chrome" }, { "type": "back" } ] },
+        { "label": "Brave Browser", "app": "Brave Browser", "action": [ { "type": "open", "app": "Brave Browser" }, { "type": "back" } ] },
+        { "label": "Claude", "app": "Claude", "action": [ { "type": "open", "app": "Claude" }, { "type": "back" } ] },
+        { "label": "Antigravity", "app": "Antigravity", "action": [ { "type": "open", "app": "Antigravity" }, { "type": "back" } ] },
+        { "label": "Visual Studio Code", "app": "Visual Studio Code", "action": [ { "type": "open", "app": "Visual Studio Code" }, { "type": "back" } ] },
+        { "label": "WhatsApp", "app": "WhatsApp", "action": [ { "type": "open", "app": "WhatsApp" }, { "type": "back" } ] },
+        { "label": "Messages", "app": "Messages", "action": [ { "type": "open", "app": "Messages" }, { "type": "back" } ] },
+        { "label": "Mail", "app": "Mail", "action": [ { "type": "open", "app": "Mail" }, { "type": "back" } ] },
+        { "label": "Notes", "app": "Notes", "action": [ { "type": "open", "app": "Notes" }, { "type": "back" } ] },
+        { "label": "Calendar", "app": "Calendar", "action": [ { "type": "open", "app": "Calendar" }, { "type": "back" } ] },
+        { "label": "Music", "app": "Music", "action": [ { "type": "open", "app": "Music" }, { "type": "back" } ] },
+        { "label": "YouTube Music", "app": "YouTube Music", "action": [ { "type": "open", "app": "YouTube Music" }, { "type": "back" } ] },
+        { "label": "System Settings", "app": "System Settings", "action": [ { "type": "open", "app": "System Settings" }, { "type": "back" } ] },
+        { "label": "YouTube", "icon": "play", "image": "/static/icons/youtube.png", "action": [ { "type": "url", "url": "https://www.youtube.com" }, { "type": "back" } ] },
+        { "label": "Netflix", "icon": "film", "image": "/static/icons/netflix.png", "action": [ { "type": "url", "url": "https://www.netflix.com" }, { "type": "back" } ] },
+        { "header": "Creative" },
+        { "label": "Adobe After Effects 2026", "app": "Adobe After Effects 2026", "action": [ { "type": "open", "app": "Adobe After Effects 2026" }, { "type": "back" } ] },
+        { "label": "DaVinci Resolve", "app": "DaVinci Resolve", "action": [ { "type": "open", "app": "DaVinci Resolve" }, { "type": "back" } ] },
+        { "label": "Edits", "app": "Edits", "action": [ { "type": "open", "app": "Edits" }, { "type": "back" } ] },
+        { "label": "Photos", "app": "Photos", "action": [ { "type": "open", "app": "Photos" }, { "type": "back" } ] },
+        { "label": "Preview", "app": "Preview", "action": [ { "type": "open", "app": "Preview" }, { "type": "back" } ] },
+        { "label": "Freeform", "app": "Freeform", "action": [ { "type": "open", "app": "Freeform" }, { "type": "back" } ] },
+        { "label": "Image Playground", "app": "Image Playground", "action": [ { "type": "open", "app": "Image Playground" }, { "type": "back" } ] },
+        { "label": "QuickTime Player", "app": "QuickTime Player", "action": [ { "type": "open", "app": "QuickTime Player" }, { "type": "back" } ] },
+        { "label": "VLC", "app": "VLC", "action": [ { "type": "open", "app": "VLC" }, { "type": "back" } ] },
+        { "label": "Photo Booth", "app": "Photo Booth", "action": [ { "type": "open", "app": "Photo Booth" }, { "type": "back" } ] },
+        { "label": "Font Book", "app": "Font Book", "action": [ { "type": "open", "app": "Font Book" }, { "type": "back" } ] },
+        { "label": "Digital Color Meter", "app": "Digital Color Meter", "action": [ { "type": "open", "app": "Digital Color Meter" }, { "type": "back" } ] },
+        { "header": "All apps" }
+      ]
+    }
+  },
+
+  "sites": {
+    "netflix.com/watch": {
+      "title": "Netflix",
+      "columns": 4,
+      "buttons": [
+        { "label": "Play / Pause", "icon": "play-pause", "color": "#1f3a5f", "action": { "type": "keys", "keys": "space" } },
+        { "label": "Back 10s", "icon": "chevrons-left", "action": { "type": "keys", "keys": "left" } },
+        { "label": "Forward 10s", "icon": "chevrons-right", "action": { "type": "keys", "keys": "right" } },
+        { "label": "Skip Intro", "icon": "skip-forward", "action": { "type": "keys", "keys": "s" } },
+        { "label": "Episodes", "icon": "list", "action": { "type": "netflix", "do": "episodes" } },
+        { "label": "Next Episode", "icon": "skip-forward", "action": { "type": "netflix", "do": "next" } },
+        { "label": "Full Screen", "icon": "maximize", "action": { "type": "keys", "keys": "f" } },
+        { "label": "Mute", "icon": "volume-x", "action": { "type": "keys", "keys": "m" } },
+        { "label": "Volume Down", "icon": "volume-x", "action": { "type": "keys", "keys": "down" } },
+        { "label": "Volume Up", "icon": "volume", "action": { "type": "keys", "keys": "up" } }
+      ]
+    }
+  },
+
+  "apps": {
+    "com.apple.Safari": {
+      "title": "Safari",
+      "columns": 4,
+      "buttons": [
+        { "label": "New Tab", "icon": "plus", "action": { "type": "keys", "keys": "cmd+t" } },
+        { "label": "Close Tab", "icon": "x", "action": { "type": "keys", "keys": "cmd+w" } },
+        { "label": "Reopen Tab", "icon": "reopen", "action": { "type": "keys", "keys": "cmd+shift+t" } },
+        { "label": "Reload", "icon": "refresh", "action": { "type": "keys", "keys": "cmd+r" } },
+        { "label": "Go Back", "icon": "arrow-left", "action": { "type": "keys", "keys": "cmd+[" } },
+        { "label": "Go Forward", "icon": "arrow-right", "action": { "type": "keys", "keys": "cmd+]" } },
+        { "label": "Address Bar", "icon": "link", "action": { "type": "keys", "keys": "cmd+l" } },
+        { "label": "All Tabs", "icon": "tabs", "action": { "type": "keys", "keys": "cmd+shift+backslash" } },
+        { "label": "Prev Tab", "icon": "chevrons-left", "action": { "type": "keys", "keys": "cmd+shift+[" } },
+        { "label": "Next Tab", "icon": "chevrons-right", "action": { "type": "keys", "keys": "cmd+shift+]" } },
+        { "label": "Private", "icon": "eye-off", "color": "#3b2a5c", "action": { "type": "keys", "keys": "cmd+shift+n" } },
+        { "label": "Zoom +", "icon": "zoom-in", "action": { "type": "keys", "keys": "cmd+plus" } }
+      ]
+    },
+
+    "com.google.Chrome": {
+      "title": "Chrome",
+      "columns": 4,
+      "buttons": [
+        { "label": "New Tab", "icon": "plus", "action": { "type": "keys", "keys": "cmd+t" } },
+        { "label": "Close Tab", "icon": "x", "action": { "type": "keys", "keys": "cmd+w" } },
+        { "label": "Reopen Tab", "icon": "reopen", "action": { "type": "keys", "keys": "cmd+shift+t" } },
+        { "label": "Reload", "icon": "refresh", "action": { "type": "keys", "keys": "cmd+r" } },
+        { "label": "Go Back", "icon": "arrow-left", "action": { "type": "keys", "keys": "cmd+[" } },
+        { "label": "Go Forward", "icon": "arrow-right", "action": { "type": "keys", "keys": "cmd+]" } },
+        { "label": "Address Bar", "icon": "link", "action": { "type": "keys", "keys": "cmd+l" } },
+        { "label": "Incognito", "icon": "eye-off", "color": "#3b2a5c", "action": { "type": "keys", "keys": "cmd+shift+n" } },
+        { "label": "Prev Tab", "icon": "chevrons-left", "action": { "type": "keys", "keys": "cmd+opt+left" } },
+        { "label": "Next Tab", "icon": "chevrons-right", "action": { "type": "keys", "keys": "cmd+opt+right" } },
+        { "label": "Downloads", "icon": "download", "action": { "type": "keys", "keys": "cmd+shift+j" } },
+        { "label": "History", "icon": "history", "action": { "type": "keys", "keys": "cmd+y" } }
+      ]
+    },
+
+    "com.apple.finder": {
+      "title": "Finder",
+      "columns": 4,
+      "buttons": [
+        { "label": "New Window", "icon": "window", "action": { "type": "keys", "keys": "cmd+n" } },
+        { "label": "New Folder", "icon": "folder-plus", "action": { "type": "keys", "keys": "cmd+shift+n" } },
+        { "label": "Quick Look", "icon": "eye", "action": { "type": "keys", "keys": "space" } },
+        { "label": "Get Info", "icon": "info", "action": { "type": "keys", "keys": "cmd+i" } },
+        { "label": "Downloads", "icon": "download", "action": { "type": "keys", "keys": "cmd+opt+l" } },
+        { "label": "Desktop", "icon": "monitor", "action": { "type": "keys", "keys": "cmd+shift+d" } },
+        { "label": "Go to Folder", "icon": "compass", "action": { "type": "keys", "keys": "cmd+shift+g" } },
+        { "label": "AirDrop", "icon": "airdrop", "action": { "type": "airdrop" } },
+        { "label": "Hidden Files", "icon": "eye-off", "action": { "type": "keys", "keys": "cmd+shift+period" } },
+        { "label": "Move to Trash", "icon": "trash", "color": "#5a1d22", "action": { "type": "keys", "keys": "cmd+delete" } }
+      ]
+    },
+
+    "com.apple.Music": {
+      "title": "Music",
+      "columns": 4,
+      "buttons": [
+        { "label": "Previous", "icon": "skip-back", "action": { "type": "applescript", "script": "tell application \"Music\" to previous track" } },
+        { "label": "Play / Pause", "icon": "play-pause", "color": "#1f3a5f", "action": { "type": "applescript", "script": "tell application \"Music\" to playpause" } },
+        { "label": "Next", "icon": "skip-forward", "action": { "type": "applescript", "script": "tell application \"Music\" to next track" } },
+        { "label": "Search", "icon": "search", "action": { "type": "keys", "keys": "cmd+f" } },
+        { "slider": "music", "label": "Music volume", "icon": "music" },
+        { "slider": "volume", "label": "Mac volume", "icon": "volume" }
+      ]
+    },
+
+    "com.adobe.AfterEffects.application": {
+      "title": "After Effects",
+      "columns": 4,
+      "buttons": [
+        { "label": "Play", "icon": "play", "color": "#1f3a5f", "action": { "type": "keys", "keys": "space" } },
+        { "label": "Undo", "icon": "undo", "action": { "type": "keys", "keys": "cmd+z" } },
+        { "label": "Redo", "icon": "redo", "action": { "type": "keys", "keys": "cmd+shift+z" } },
+        { "label": "Save", "icon": "save", "action": { "type": "keys", "keys": "cmd+s" } },
+        { "label": "Split Layer", "icon": "scissors", "action": { "type": "keys", "keys": "cmd+shift+d" } },
+        { "label": "Trim In", "icon": "trim-in", "action": { "type": "keys", "keys": "opt+[" } },
+        { "label": "Trim Out", "icon": "trim-out", "action": { "type": "keys", "keys": "opt+]" } },
+        { "label": "Pre-compose", "icon": "package", "action": { "type": "keys", "keys": "cmd+shift+c" } },
+        { "label": "New Solid", "icon": "square", "action": { "type": "keys", "keys": "cmd+y" } },
+        { "label": "Text", "icon": "type", "action": { "type": "keys", "keys": "cmd+opt+shift+t" } },
+        { "label": "Pen", "icon": "pen", "action": { "type": "keys", "keys": "g" } },
+        { "label": "Go to Start", "icon": "skip-back", "action": { "type": "keys", "keys": "home" } },
+        { "label": "Zoom Out", "icon": "minus", "action": { "type": "keys", "keys": "minus" } },
+        { "label": "Zoom In", "icon": "plus", "action": { "type": "keys", "keys": "equals" } },
+        { "label": "Render Queue", "icon": "film", "color": "#3b2a5c", "action": { "type": "keys", "keys": "ctrl+cmd+m" } },
+        { "label": "Export (Media Encoder)", "icon": "upload", "color": "#3b2a5c", "action": { "type": "keys", "keys": "opt+cmd+m" } }
+      ]
+    },
+
+    "com.blackmagic-design.DaVinciResolve": {
+      "title": "DaVinci Resolve",
+      "columns": 4,
+      "buttons": [
+        { "label": "Play / Stop", "icon": "play-pause", "color": "#1f3a5f", "action": { "type": "keys", "keys": "space" } },
+        { "label": "Split", "icon": "scissors", "action": { "type": "keys", "keys": "cmd+backslash" } },
+        { "label": "Ripple Delete", "icon": "backspace", "action": { "type": "keys", "keys": "shift+delete" } },
+        { "label": "Undo", "icon": "undo", "action": { "type": "keys", "keys": "cmd+z" } },
+        { "label": "Mark In", "icon": "trim-in", "action": { "type": "keys", "keys": "i" } },
+        { "label": "Mark Out", "icon": "trim-out", "action": { "type": "keys", "keys": "o" } },
+        { "label": "Marker", "icon": "marker", "action": { "type": "keys", "keys": "m" } },
+        { "label": "Save", "icon": "save", "action": { "type": "keys", "keys": "cmd+s" } },
+        { "label": "Select Tool", "icon": "cursor", "action": { "type": "keys", "keys": "a" } },
+        { "label": "Blade Tool", "icon": "blade", "action": { "type": "keys", "keys": "b" } },
+        { "label": "Zoom Out", "icon": "minus", "action": { "type": "keys", "keys": "cmd+minus" } },
+        { "label": "Zoom In", "icon": "plus", "action": { "type": "keys", "keys": "cmd+equals" } },
+        { "label": "Cut Page", "icon": "clapper", "color": "#3b2a5c", "action": { "type": "keys", "keys": "shift+3" } },
+        { "label": "Edit Page", "icon": "film", "color": "#3b2a5c", "action": { "type": "keys", "keys": "shift+4" } },
+        { "label": "Color Page", "icon": "palette", "color": "#3b2a5c", "action": { "type": "keys", "keys": "shift+6" } },
+        { "label": "Deliver", "icon": "upload", "color": "#3b2a5c", "action": { "type": "keys", "keys": "shift+8" } }
+      ]
+    },
+
+    "com.apple.Notes": {
+      "title": "Notes",
+      "columns": 4,
+      "buttons": [
+        { "label": "New Note", "icon": "note", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+n" } },
+        { "label": "New Folder", "icon": "folder-plus", "action": { "type": "keys", "keys": "cmd+shift+n" } },
+        { "label": "Search", "icon": "search", "action": { "type": "keys", "keys": "cmd+opt+f" } },
+        { "label": "Checklist", "icon": "check", "action": { "type": "keys", "keys": "cmd+shift+l" } },
+        { "label": "Title", "icon": "type", "action": { "type": "keys", "keys": "cmd+shift+t" } },
+        { "label": "Heading", "icon": "type", "action": { "type": "keys", "keys": "cmd+shift+h" } },
+        { "label": "Body", "icon": "align-left", "action": { "type": "keys", "keys": "cmd+shift+b" } },
+        { "label": "Bullets", "icon": "list", "action": { "type": "keys", "keys": "cmd+shift+7" } },
+        { "label": "Numbers", "icon": "list-ordered", "action": { "type": "keys", "keys": "cmd+shift+9" } },
+        { "label": "Table", "icon": "table", "action": { "type": "keys", "keys": "cmd+opt+t" } },
+        { "label": "Bold", "icon": "bold", "action": { "type": "keys", "keys": "cmd+b" } },
+        { "label": "Delete Note", "icon": "trash", "color": "#5a1d22", "action": { "type": "keys", "keys": "cmd+delete" } }
+      ]
+    },
+
+    "com.apple.mail": {
+      "title": "Mail",
+      "columns": 4,
+      "buttons": [
+        { "label": "New Message", "icon": "mail", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+n" } },
+        { "label": "Reply", "icon": "reply", "action": { "type": "keys", "keys": "cmd+r" } },
+        { "label": "Reply All", "icon": "reply-all", "action": { "type": "keys", "keys": "cmd+shift+r" } },
+        { "label": "Forward", "icon": "forward", "action": { "type": "keys", "keys": "cmd+shift+f" } },
+        { "label": "Send", "icon": "send", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+shift+d" } },
+        { "label": "Get Mail", "icon": "inbox", "action": { "type": "keys", "keys": "cmd+shift+n" } },
+        { "label": "Archive", "icon": "archive", "action": { "type": "keys", "keys": "ctrl+cmd+a" } },
+        { "label": "Flag", "icon": "flag", "action": { "type": "keys", "keys": "cmd+shift+l" } },
+        { "label": "Mark Unread", "icon": "mail-unread", "action": { "type": "keys", "keys": "cmd+shift+u" } },
+        { "label": "Junk", "icon": "junk", "action": { "type": "keys", "keys": "cmd+shift+j" } },
+        { "label": "Search", "icon": "search", "action": { "type": "keys", "keys": "cmd+opt+f" } },
+        { "label": "Delete", "icon": "trash", "color": "#5a1d22", "action": { "type": "keys", "keys": "delete" } }
+      ]
+    },
+
+    "com.apple.MobileSMS": {
+      "title": "Messages",
+      "columns": 4,
+      "buttons": [
+        { "label": "New Message", "icon": "comment", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+n" } },
+        { "label": "Search", "icon": "search", "action": { "type": "keys", "keys": "cmd+f" } },
+        { "label": "Previous Chat", "icon": "chevrons-left", "action": { "type": "keys", "keys": "ctrl+shift+tab" } },
+        { "label": "Next Chat", "icon": "chevrons-right", "action": { "type": "keys", "keys": "ctrl+tab" } },
+        { "label": "Reply", "icon": "reply", "action": { "type": "keys", "keys": "cmd+r" } },
+        { "label": "Tapback", "icon": "heart", "action": { "type": "keys", "keys": "cmd+t" } },
+        { "label": "Edit Last", "icon": "pen", "action": { "type": "keys", "keys": "cmd+e" } },
+        { "label": "Details", "icon": "info", "action": { "type": "keys", "keys": "cmd+i" } },
+        { "label": "Emoji", "icon": "smile", "action": { "type": "keys", "keys": "ctrl+cmd+space" } },
+        { "label": "Send", "icon": "enter", "color": "#1f3a5f", "action": { "type": "keys", "keys": "return" } },
+        { "label": "Delete Chat", "icon": "trash", "color": "#5a1d22", "action": { "type": "keys", "keys": "cmd+delete" } }
+      ]
+    },
+
+    "com.apple.iCal": {
+      "title": "Calendar",
+      "columns": 4,
+      "buttons": [
+        { "label": "New Event", "icon": "plus", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+n" } },
+        { "label": "Today", "icon": "today", "action": { "type": "keys", "keys": "cmd+t" } },
+        { "label": "Go to Date", "icon": "calendar", "action": { "type": "keys", "keys": "cmd+shift+t" } },
+        { "label": "Search", "icon": "search", "action": { "type": "keys", "keys": "cmd+opt+f" } },
+        { "label": "Day", "icon": "calendar", "action": { "type": "keys", "keys": "cmd+1" } },
+        { "label": "Week", "icon": "calendar", "action": { "type": "keys", "keys": "cmd+2" } },
+        { "label": "Month", "icon": "calendar", "action": { "type": "keys", "keys": "cmd+3" } },
+        { "label": "Year", "icon": "calendar", "action": { "type": "keys", "keys": "cmd+4" } },
+        { "label": "Previous", "icon": "arrow-left", "action": { "type": "keys", "keys": "cmd+left" } },
+        { "label": "Next", "icon": "arrow-right", "action": { "type": "keys", "keys": "cmd+right" } },
+        { "label": "Refresh", "icon": "refresh", "action": { "type": "keys", "keys": "cmd+r" } },
+        { "label": "Event Info", "icon": "info", "action": { "type": "keys", "keys": "cmd+i" } }
+      ]
+    },
+
+    "com.apple.reminders": {
+      "title": "Reminders",
+      "columns": 4,
+      "buttons": [
+        { "label": "New Reminder", "icon": "plus", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+n" } },
+        { "label": "New List", "icon": "list", "action": { "type": "keys", "keys": "cmd+shift+n" } },
+        { "label": "Complete", "icon": "check", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+shift+c" } },
+        { "label": "Flag", "icon": "flag", "action": { "type": "keys", "keys": "cmd+shift+f" } },
+        { "label": "Details", "icon": "info", "action": { "type": "keys", "keys": "cmd+i" } },
+        { "label": "Search", "icon": "search", "action": { "type": "keys", "keys": "cmd+f" } },
+        { "label": "Indent", "icon": "indent", "action": { "type": "keys", "keys": "cmd+]" } },
+        { "label": "Outdent", "icon": "outdent", "action": { "type": "keys", "keys": "cmd+[" } },
+        { "label": "Delete", "icon": "trash", "color": "#5a1d22", "action": { "type": "keys", "keys": "delete" } }
+      ]
+    },
+
+    "com.apple.Photos": {
+      "title": "Photos",
+      "columns": 4,
+      "buttons": [
+        { "label": "Previous", "icon": "arrow-left", "action": { "type": "keys", "keys": "left" } },
+        { "label": "Next", "icon": "arrow-right", "action": { "type": "keys", "keys": "right" } },
+        { "label": "Favorite", "icon": "heart", "color": "#3b2a5c", "action": { "type": "keys", "keys": "period" } },
+        { "label": "Edit", "icon": "pen", "color": "#1f3a5f", "action": { "type": "keys", "keys": "return" } },
+        { "label": "Rotate", "icon": "refresh", "action": { "type": "keys", "keys": "cmd+opt+r" } },
+        { "label": "Info", "icon": "info", "action": { "type": "keys", "keys": "cmd+i" } },
+        { "label": "Zoom In", "icon": "zoom-in", "action": { "type": "keys", "keys": "cmd+plus" } },
+        { "label": "Zoom Out", "icon": "zoom-out", "action": { "type": "keys", "keys": "cmd+minus" } },
+        { "label": "Search", "icon": "search", "action": { "type": "keys", "keys": "cmd+f" } },
+        { "label": "Duplicate", "icon": "copy", "action": { "type": "keys", "keys": "cmd+d" } },
+        { "label": "Hide", "icon": "eye-off", "action": { "type": "keys", "keys": "cmd+l" } },
+        { "label": "Export", "icon": "upload", "action": { "type": "keys", "keys": "cmd+shift+e" } },
+        { "label": "Import", "icon": "download", "action": { "type": "keys", "keys": "cmd+shift+i" } },
+        { "label": "Delete", "icon": "trash", "color": "#5a1d22", "action": { "type": "keys", "keys": "cmd+delete" } }
+      ]
+    },
+
+    "com.apple.Preview": {
+      "title": "Preview",
+      "columns": 4,
+      "buttons": [
+        { "label": "Zoom In", "icon": "zoom-in", "action": { "type": "keys", "keys": "cmd+plus" } },
+        { "label": "Zoom Out", "icon": "zoom-out", "action": { "type": "keys", "keys": "cmd+minus" } },
+        { "label": "Actual Size", "icon": "maximize", "action": { "type": "keys", "keys": "cmd+0" } },
+        { "label": "Search", "icon": "search", "action": { "type": "keys", "keys": "cmd+f" } },
+        { "label": "Rotate Left", "icon": "reopen", "action": { "type": "keys", "keys": "cmd+l" } },
+        { "label": "Rotate Right", "icon": "refresh", "action": { "type": "keys", "keys": "cmd+r" } },
+        { "label": "Markup", "icon": "pen", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+shift+a" } },
+        { "label": "Highlight", "icon": "highlight", "action": { "type": "keys", "keys": "ctrl+cmd+h" } },
+        { "label": "Crop", "icon": "crop", "action": { "type": "keys", "keys": "cmd+k" } },
+        { "label": "Thumbnails", "icon": "sidebar", "action": { "type": "keys", "keys": "cmd+opt+2" } },
+        { "label": "Save", "icon": "save", "action": { "type": "keys", "keys": "cmd+s" } },
+        { "label": "Print", "icon": "printer", "action": { "type": "keys", "keys": "cmd+p" } }
+      ]
+    },
+
+    "com.apple.TextEdit": {
+      "title": "TextEdit",
+      "columns": 4,
+      "buttons": [
+        { "label": "New", "icon": "file", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+n" } },
+        { "label": "Save", "icon": "save", "action": { "type": "keys", "keys": "cmd+s" } },
+        { "label": "Find", "icon": "search", "action": { "type": "keys", "keys": "cmd+f" } },
+        { "label": "Plain Text", "icon": "type", "action": { "type": "keys", "keys": "cmd+shift+t" } },
+        { "label": "Bold", "icon": "bold", "action": { "type": "keys", "keys": "cmd+b" } },
+        { "label": "Italic", "icon": "italic", "action": { "type": "keys", "keys": "cmd+i" } },
+        { "label": "Underline", "icon": "underline", "action": { "type": "keys", "keys": "cmd+u" } },
+        { "label": "Bigger", "icon": "plus", "action": { "type": "keys", "keys": "cmd+plus" } },
+        { "label": "Align Left", "icon": "align-left", "action": { "type": "keys", "keys": "cmd+shift+[" } },
+        { "label": "Center", "icon": "align-center", "action": { "type": "keys", "keys": "cmd+shift+backslash" } },
+        { "label": "Align Right", "icon": "align-right", "action": { "type": "keys", "keys": "cmd+shift+]" } },
+        { "label": "Smaller", "icon": "minus", "action": { "type": "keys", "keys": "cmd+minus" } }
+      ]
+    },
+
+    "com.apple.QuickTimePlayerX": {
+      "title": "QuickTime",
+      "columns": 4,
+      "buttons": [
+        { "label": "Play / Pause", "icon": "play-pause", "color": "#1f3a5f", "action": { "type": "keys", "keys": "space" } },
+        { "label": "Rewind", "icon": "chevrons-left", "action": { "type": "keys", "keys": "j" } },
+        { "label": "Fast Forward", "icon": "chevrons-right", "action": { "type": "keys", "keys": "l" } },
+        { "label": "Full Screen", "icon": "maximize", "action": { "type": "keys", "keys": "ctrl+cmd+f" } },
+        { "label": "Trim", "icon": "scissors", "action": { "type": "keys", "keys": "cmd+t" } },
+        { "label": "Split Clip", "icon": "blade", "action": { "type": "keys", "keys": "cmd+y" } },
+        { "label": "Loop", "icon": "refresh", "action": { "type": "keys", "keys": "cmd+opt+l" } },
+        { "label": "Volume Up", "icon": "volume", "action": { "type": "keys", "keys": "cmd+up" } },
+        { "label": "Screen Recording", "icon": "monitor", "color": "#3b2a5c", "action": { "type": "keys", "keys": "ctrl+cmd+n" } },
+        { "label": "Movie Recording", "icon": "video", "color": "#3b2a5c", "action": { "type": "keys", "keys": "cmd+opt+n" } },
+        { "label": "Audio Recording", "icon": "mic", "color": "#3b2a5c", "action": { "type": "keys", "keys": "ctrl+opt+cmd+n" } },
+        { "label": "Volume Down", "icon": "volume-x", "action": { "type": "keys", "keys": "cmd+down" } }
+      ]
+    },
+
+    "com.apple.TV": {
+      "title": "TV",
+      "columns": 4,
+      "buttons": [
+        { "label": "Play / Pause", "icon": "play-pause", "color": "#1f3a5f", "action": { "type": "keys", "keys": "space" } },
+        { "label": "Full Screen", "icon": "maximize", "action": { "type": "keys", "keys": "ctrl+cmd+f" } },
+        { "label": "Search", "icon": "search", "action": { "type": "keys", "keys": "cmd+f" } },
+        { "label": "Go Back", "icon": "arrow-left", "action": { "type": "keys", "keys": "cmd+[" } },
+        { "label": "Volume Up", "icon": "volume", "action": { "type": "keys", "keys": "cmd+up" } },
+        { "label": "Volume Down", "icon": "volume-x", "action": { "type": "keys", "keys": "cmd+down" } }
+      ]
+    },
+
+    "com.apple.podcasts": {
+      "title": "Podcasts",
+      "columns": 4,
+      "buttons": [
+        { "label": "Play / Pause", "icon": "play-pause", "color": "#1f3a5f", "action": { "type": "keys", "keys": "space" } },
+        { "label": "Search", "icon": "search", "action": { "type": "keys", "keys": "cmd+f" } },
+        { "label": "Refresh", "icon": "refresh", "action": { "type": "keys", "keys": "cmd+r" } },
+        { "label": "Go Back", "icon": "arrow-left", "action": { "type": "keys", "keys": "cmd+[" } },
+        { "label": "Volume Up", "icon": "volume", "action": { "type": "keys", "keys": "cmd+up" } },
+        { "label": "Volume Down", "icon": "volume-x", "action": { "type": "keys", "keys": "cmd+down" } }
+      ]
+    },
+
+    "com.apple.iBooksX": {
+      "title": "Books",
+      "columns": 4,
+      "buttons": [
+        { "label": "Previous Page", "icon": "arrow-left", "action": { "type": "keys", "keys": "left" } },
+        { "label": "Next Page", "icon": "arrow-right", "action": { "type": "keys", "keys": "right" } },
+        { "label": "Bookmark", "icon": "bookmark", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+d" } },
+        { "label": "Highlight", "icon": "highlight", "action": { "type": "keys", "keys": "cmd+shift+h" } },
+        { "label": "Search", "icon": "search", "action": { "type": "keys", "keys": "cmd+f" } },
+        { "label": "Full Screen", "icon": "maximize", "action": { "type": "keys", "keys": "ctrl+cmd+f" } },
+        { "label": "Bigger Text", "icon": "plus", "action": { "type": "keys", "keys": "cmd+plus" } },
+        { "label": "Smaller Text", "icon": "minus", "action": { "type": "keys", "keys": "cmd+minus" } }
+      ]
+    },
+
+    "com.apple.Maps": {
+      "title": "Maps",
+      "columns": 4,
+      "buttons": [
+        { "label": "Search", "icon": "search", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+f" } },
+        { "label": "Directions", "icon": "car", "action": { "type": "keys", "keys": "cmd+r" } },
+        { "label": "My Location", "icon": "location", "action": { "type": "keys", "keys": "cmd+l" } },
+        { "label": "3D", "icon": "layers", "action": { "type": "keys", "keys": "cmd+d" } },
+        { "label": "Zoom In", "icon": "zoom-in", "action": { "type": "keys", "keys": "cmd+plus" } },
+        { "label": "Zoom Out", "icon": "zoom-out", "action": { "type": "keys", "keys": "cmd+minus" } },
+        { "label": "Explore", "icon": "map", "action": { "type": "keys", "keys": "cmd+1" } },
+        { "label": "Driving", "icon": "car", "action": { "type": "keys", "keys": "cmd+2" } },
+        { "label": "Transit", "icon": "train", "action": { "type": "keys", "keys": "cmd+3" } },
+        { "label": "Satellite", "icon": "globe", "action": { "type": "keys", "keys": "cmd+4" } }
+      ]
+    },
+
+    "com.apple.AddressBook": {
+      "title": "Contacts",
+      "columns": 4,
+      "buttons": [
+        { "label": "New Contact", "icon": "user", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+n" } },
+        { "label": "New Group", "icon": "users", "action": { "type": "keys", "keys": "cmd+shift+n" } },
+        { "label": "Edit", "icon": "pen", "action": { "type": "keys", "keys": "cmd+l" } },
+        { "label": "Search", "icon": "search", "action": { "type": "keys", "keys": "cmd+f" } },
+        { "label": "Delete", "icon": "trash", "color": "#5a1d22", "action": { "type": "keys", "keys": "delete" } }
+      ]
+    },
+
+    "com.apple.AppStore": {
+      "title": "App Store",
+      "columns": 4,
+      "buttons": [
+        { "label": "Search", "icon": "search", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+f" } },
+        { "label": "Go Back", "icon": "arrow-left", "action": { "type": "keys", "keys": "cmd+[" } },
+        { "label": "Go Forward", "icon": "arrow-right", "action": { "type": "keys", "keys": "cmd+]" } },
+        { "label": "Reload", "icon": "refresh", "action": { "type": "keys", "keys": "cmd+r" } }
+      ]
+    },
+
+    "com.apple.calculator": {
+      "title": "Calculator",
+      "columns": 4,
+      "buttons": [
+        { "label": "Basic", "icon": "calculator", "action": { "type": "keys", "keys": "cmd+1" } },
+        { "label": "Scientific", "icon": "calculator", "action": { "type": "keys", "keys": "cmd+2" } },
+        { "label": "Programmer", "icon": "command", "action": { "type": "keys", "keys": "cmd+3" } },
+        { "label": "Clear", "icon": "x", "color": "#5a1d22", "action": { "type": "keys", "keys": "escape" } },
+        { "label": "Copy", "icon": "copy", "action": { "type": "keys", "keys": "cmd+c" } },
+        { "label": "Paste", "icon": "paste", "action": { "type": "keys", "keys": "cmd+v" } }
+      ]
+    },
+
+    "com.apple.VoiceMemos": {
+      "title": "Voice Memos",
+      "columns": 4,
+      "buttons": [
+        { "label": "New Recording", "icon": "record", "color": "#5a1d22", "action": { "type": "keys", "keys": "cmd+n" } },
+        { "label": "Play / Pause", "icon": "play-pause", "color": "#1f3a5f", "action": { "type": "keys", "keys": "space" } },
+        { "label": "Delete", "icon": "trash", "action": { "type": "keys", "keys": "delete" } }
+      ]
+    },
+
+    "com.apple.systempreferences": {
+      "title": "System Settings",
+      "columns": 4,
+      "buttons": [
+        { "label": "Search", "icon": "search", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+f" } },
+        { "label": "Go Back", "icon": "arrow-left", "action": { "type": "keys", "keys": "cmd+[" } },
+        { "label": "Go Forward", "icon": "arrow-right", "action": { "type": "keys", "keys": "cmd+]" } }
+      ]
+    },
+
+    "com.brave.Browser": {
+      "title": "Brave",
+      "columns": 4,
+      "buttons": [
+        { "label": "New Tab", "icon": "plus", "action": { "type": "keys", "keys": "cmd+t" } },
+        { "label": "Close Tab", "icon": "x", "action": { "type": "keys", "keys": "cmd+w" } },
+        { "label": "Reopen Tab", "icon": "reopen", "action": { "type": "keys", "keys": "cmd+shift+t" } },
+        { "label": "Reload", "icon": "refresh", "action": { "type": "keys", "keys": "cmd+r" } },
+        { "label": "Go Back", "icon": "arrow-left", "action": { "type": "keys", "keys": "cmd+[" } },
+        { "label": "Go Forward", "icon": "arrow-right", "action": { "type": "keys", "keys": "cmd+]" } },
+        { "label": "Address Bar", "icon": "link", "action": { "type": "keys", "keys": "cmd+l" } },
+        { "label": "Incognito", "icon": "eye-off", "color": "#3b2a5c", "action": { "type": "keys", "keys": "cmd+shift+n" } },
+        { "label": "Prev Tab", "icon": "chevrons-left", "action": { "type": "keys", "keys": "cmd+opt+left" } },
+        { "label": "Next Tab", "icon": "chevrons-right", "action": { "type": "keys", "keys": "cmd+opt+right" } },
+        { "label": "Downloads", "icon": "download", "action": { "type": "keys", "keys": "cmd+shift+j" } },
+        { "label": "History", "icon": "history", "action": { "type": "keys", "keys": "cmd+y" } }
+      ]
+    },
+
+    "com.anthropic.claudefordesktop": {
+      "title": "Claude",
+      "columns": 4,
+      "buttons": [
+        { "label": "New Chat", "icon": "plus", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+n" } },
+        { "label": "Search Chats", "icon": "search", "action": { "type": "keys", "keys": "cmd+k" } },
+        { "label": "Send", "icon": "send", "color": "#1f3a5f", "action": { "type": "keys", "keys": "return" } },
+        { "label": "New Line", "icon": "enter", "action": { "type": "keys", "keys": "shift+return" } },
+        { "label": "Stop", "icon": "stop", "color": "#5a1d22", "action": { "type": "keys", "keys": "escape" } },
+        { "label": "Copy", "icon": "copy", "action": { "type": "keys", "keys": "cmd+c" } },
+        { "label": "Paste", "icon": "paste", "action": { "type": "keys", "keys": "cmd+v" } },
+        { "label": "Undo", "icon": "undo", "action": { "type": "keys", "keys": "cmd+z" } },
+        { "label": "Zoom In", "icon": "zoom-in", "action": { "type": "keys", "keys": "cmd+plus" } },
+        { "label": "Zoom Out", "icon": "zoom-out", "action": { "type": "keys", "keys": "cmd+minus" } },
+        { "label": "Reload", "icon": "refresh", "action": { "type": "keys", "keys": "cmd+r" } },
+        { "label": "Settings", "icon": "settings", "action": { "type": "keys", "keys": "cmd+comma" } }
+      ]
+    },
+
+    "net.whatsapp.WhatsApp": {
+      "title": "WhatsApp",
+      "columns": 4,
+      "buttons": [
+        { "label": "New Chat", "icon": "comment", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+n" } },
+        { "label": "Search", "icon": "search", "action": { "type": "keys", "keys": "cmd+f" } },
+        { "label": "Previous Chat", "icon": "chevrons-left", "action": { "type": "keys", "keys": "ctrl+shift+tab" } },
+        { "label": "Next Chat", "icon": "chevrons-right", "action": { "type": "keys", "keys": "ctrl+tab" } },
+        { "label": "Send", "icon": "send", "color": "#1f3a5f", "action": { "type": "keys", "keys": "return" } },
+        { "label": "Emoji", "icon": "smile", "action": { "type": "keys", "keys": "ctrl+cmd+space" } },
+        { "label": "Mute Chat", "icon": "bell-off", "action": { "type": "keys", "keys": "cmd+shift+m" } },
+        { "label": "Archive Chat", "icon": "archive", "action": { "type": "keys", "keys": "cmd+e" } },
+        { "label": "Pin Chat", "icon": "pin", "action": { "type": "keys", "keys": "cmd+shift+p" } },
+        { "label": "Mark Unread", "icon": "mail-unread", "action": { "type": "keys", "keys": "cmd+shift+u" } },
+        { "label": "New Group", "icon": "users", "action": { "type": "keys", "keys": "cmd+shift+n" } },
+        { "label": "Settings", "icon": "settings", "action": { "type": "keys", "keys": "cmd+comma" } }
+      ]
+    },
+
+    "org.videolan.vlc": {
+      "title": "VLC",
+      "columns": 4,
+      "buttons": [
+        { "label": "Play / Pause", "icon": "play-pause", "color": "#1f3a5f", "action": { "type": "keys", "keys": "space" } },
+        { "label": "Stop", "icon": "stop", "action": { "type": "keys", "keys": "cmd+period" } },
+        { "label": "Previous", "icon": "skip-back", "action": { "type": "keys", "keys": "cmd+left" } },
+        { "label": "Next", "icon": "skip-forward", "action": { "type": "keys", "keys": "cmd+right" } },
+        { "label": "Back 10s", "icon": "chevrons-left", "action": { "type": "keys", "keys": "cmd+opt+left" } },
+        { "label": "Forward 10s", "icon": "chevrons-right", "action": { "type": "keys", "keys": "cmd+opt+right" } },
+        { "label": "Full Screen", "icon": "maximize", "action": { "type": "keys", "keys": "cmd+f" } },
+        { "label": "Mute", "icon": "volume-x", "action": { "type": "keys", "keys": "cmd+opt+down" } },
+        { "label": "Subtitles", "icon": "comment", "color": "#3b2a5c", "action": { "type": "keys", "keys": "s" } },
+        { "label": "Audio Language", "icon": "globe", "color": "#3b2a5c", "action": { "type": "keys", "keys": "l" } },
+        { "label": "Volume Down", "icon": "volume-x", "action": { "type": "keys", "keys": "cmd+down" } },
+        { "label": "Volume Up", "icon": "volume", "action": { "type": "keys", "keys": "cmd+up" } },
+        { "label": "Snapshot", "icon": "camera", "action": { "type": "keys", "keys": "cmd+opt+s" } }
+      ]
+    },
+
+    "com.microsoft.VSCode": {
+      "title": "VS Code",
+      "columns": 4,
+      "buttons": [
+        { "label": "Commands", "icon": "command", "action": { "type": "keys", "keys": "cmd+shift+p" } },
+        { "label": "Find File", "icon": "file", "action": { "type": "keys", "keys": "cmd+p" } },
+        { "label": "Save", "icon": "save", "action": { "type": "keys", "keys": "cmd+s" } },
+        { "label": "Sidebar", "icon": "sidebar", "action": { "type": "keys", "keys": "cmd+b" } },
+        { "label": "Comment", "icon": "comment", "action": { "type": "keys", "keys": "cmd+slash" } },
+        { "label": "Search All", "icon": "search", "action": { "type": "keys", "keys": "cmd+shift+f" } },
+        { "label": "Format", "icon": "sparkles", "action": { "type": "keys", "keys": "shift+opt+f" } }
+      ]
+    }
+  }
+}

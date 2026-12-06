@@ -1,0 +1,16 @@
+# Build output (published on the Releases page instead)
+/PhoneDeck.dmg
+/PhoneDeck.exe
+build/
+mac/.cache/
+# Python
+__pycache__/
+.venv/
+# Per-computer data
+.pin
+.recent.json
+.icons/
+.DS_Store
+
+# Internal development notes
+context.md

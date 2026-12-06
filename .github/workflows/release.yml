@@ -1,0 +1,54 @@
+# Builds PhoneDeck.exe (on Windows) and PhoneDeck.dmg (on an Apple Silicon Mac).
+# Push a tag like v1.0.0 to publish both on the Releases page; run it by hand to just get the files.
+name: Build and release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build PhoneDeck.exe
+        shell: cmd
+        run: call "windows\Build PhoneDeck.exe.bat"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhoneDeck-Windows
+          path: PhoneDeck.exe
+          if-no-files-found: error
+
+  mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build PhoneDeck.dmg
+        run: ./mac/build_app.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PhoneDeck-Mac
+          path: PhoneDeck.dmg
+          if-no-files-found: error
+
+  release:
+    needs: [windows, mac]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            PhoneDeck.exe
+            PhoneDeck.dmg
