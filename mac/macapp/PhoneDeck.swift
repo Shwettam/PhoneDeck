@@ -28,6 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         statusItem.menu = menu
         askForAccessibility()
         turnOn()
+        if firewallBlocksPhones() { DispatchQueue.main.async { self.allowThroughFirewall() } }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
@@ -50,6 +51,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let warn = item("Allow PhoneDeck to control your Mac…", #selector(openAccessibility))
             warn.image = NSImage(systemSymbolName: "exclamationmark.triangle.fill", accessibilityDescription: "Needs permission")
             warn.toolTip = "Buttons on the phone can't press keys until this is allowed"
+            menu.addItem(warn)
+        }
+        if firewallBlocksPhones() {
+            let warn = item("Allow your phone to connect…", #selector(allowThroughFirewall))
+            warn.image = NSImage(systemSymbolName: "exclamationmark.triangle.fill", accessibilityDescription: "Needs permission")
+            warn.toolTip = "The macOS firewall is blocking phones until PhoneDeck is allowed"
             menu.addItem(warn)
         }
         if let url = url, server != nil {
@@ -172,6 +179,45 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func askForAccessibility() {
         let key = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
         _ = AXIsProcessTrustedWithOptions([key: true] as CFDictionary)
+    }
+
+    // MARK: firewall
+    // The macOS firewall silently drops the phone's connection unless the server's own Python is on its allowed
+    // list. (Allowing PhoneDeck.app doesn't cover it, and ad-hoc signed apps aren't allowed automatically.)
+    let firewallTool = "/usr/libexec/ApplicationFirewall/socketfilterfw"
+    var serverBinary: String { python.resolvingSymlinksInPath().path }
+
+    func firewallBlocksPhones() -> Bool {
+        guard output(firewallTool, ["--getglobalstate"]).contains("enabled") else { return false }
+        // --getappblocked says "permitted" even for unknown programs, so read the real allowed list.
+        let list = output(firewallTool, ["--listapps"])
+        guard let r = list.range(of: serverBinary + " ") ?? list.range(of: serverBinary + "\n") else { return true }
+        return !list[r.upperBound...].prefix(60).contains("Allow incoming")
+    }
+
+    /// Shows macOS's password dialog once, then adds the server to the firewall's allowed list.
+    @objc func allowThroughFirewall() {
+        let p = serverBinary.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"")
+        let script = """
+            set p to quoted form of "\(p)"
+            do shell script "\(firewallTool) --add " & p & " && \(firewallTool) --unblockapp " & p ¬
+                with administrator privileges with prompt "PhoneDeck needs to let your phone connect through the macOS firewall."
+            """
+        var error: NSDictionary?
+        NSAppleScript(source: script)?.executeAndReturnError(&error)
+        refresh()
+    }
+
+    func output(_ path: String, _ args: [String]) -> String {
+        let p = Process(), pipe = Pipe()
+        p.executableURL = URL(fileURLWithPath: path)
+        p.arguments = args
+        p.standardOutput = pipe
+        p.standardError = FileHandle.nullDevice
+        guard (try? p.run()) != nil else { return "" }
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
+        p.waitUntilExit()
+        return String(decoding: data, as: UTF8.self)
     }
 
     @objc func openAccessibility() {

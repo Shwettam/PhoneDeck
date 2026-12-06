@@ -38,6 +38,7 @@ Nothing else is needed: no Python, no developer tools.
 3. Scan the QR code with the phone's camera. The deck opens in the phone's browser. Tap once to go full screen.
 4. Allow the one-time permission so the buttons can press keys:
    - **Mac:** System Settings → Privacy & Security → **Accessibility** → switch on **PhoneDeck**.
+     If your Mac's firewall is on, PhoneDeck also asks for your password once to let the phone connect.
    - **Windows:** when the Firewall asks, tick **Private networks** and click **Allow**.
 
 ## What it does
