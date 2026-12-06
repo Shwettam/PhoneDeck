@@ -39,7 +39,6 @@
         { "label": "Safari", "app": "Safari", "action": [ { "type": "open", "app": "Safari" }, { "type": "back" } ] },
         { "label": "Google Chrome", "app": "Google Chrome", "action": [ { "type": "open", "app": "Google Chrome" }, { "type": "back" } ] },
         { "label": "Brave Browser", "app": "Brave Browser", "action": [ { "type": "open", "app": "Brave Browser" }, { "type": "back" } ] },
-        { "label": "Claude", "app": "Claude", "action": [ { "type": "open", "app": "Claude" }, { "type": "back" } ] },
         { "label": "Antigravity", "app": "Antigravity", "action": [ { "type": "open", "app": "Antigravity" }, { "type": "back" } ] },
         { "label": "Visual Studio Code", "app": "Visual Studio Code", "action": [ { "type": "open", "app": "Visual Studio Code" }, { "type": "back" } ] },
         { "label": "WhatsApp", "app": "WhatsApp", "action": [ { "type": "open", "app": "WhatsApp" }, { "type": "back" } ] },
@@ -503,25 +502,6 @@
         { "label": "Next Tab", "icon": "chevrons-right", "action": { "type": "keys", "keys": "cmd+opt+right" } },
         { "label": "Downloads", "icon": "download", "action": { "type": "keys", "keys": "cmd+shift+j" } },
         { "label": "History", "icon": "history", "action": { "type": "keys", "keys": "cmd+y" } }
-      ]
-    },
-
-    "com.anthropic.claudefordesktop": {
-      "title": "Claude",
-      "columns": 4,
-      "buttons": [
-        { "label": "New Chat", "icon": "plus", "color": "#1f3a5f", "action": { "type": "keys", "keys": "cmd+n" } },
-        { "label": "Search Chats", "icon": "search", "action": { "type": "keys", "keys": "cmd+k" } },
-        { "label": "Send", "icon": "send", "color": "#1f3a5f", "action": { "type": "keys", "keys": "return" } },
-        { "label": "New Line", "icon": "enter", "action": { "type": "keys", "keys": "shift+return" } },
-        { "label": "Stop", "icon": "stop", "color": "#5a1d22", "action": { "type": "keys", "keys": "escape" } },
-        { "label": "Copy", "icon": "copy", "action": { "type": "keys", "keys": "cmd+c" } },
-        { "label": "Paste", "icon": "paste", "action": { "type": "keys", "keys": "cmd+v" } },
-        { "label": "Undo", "icon": "undo", "action": { "type": "keys", "keys": "cmd+z" } },
-        { "label": "Zoom In", "icon": "zoom-in", "action": { "type": "keys", "keys": "cmd+plus" } },
-        { "label": "Zoom Out", "icon": "zoom-out", "action": { "type": "keys", "keys": "cmd+minus" } },
-        { "label": "Reload", "icon": "refresh", "action": { "type": "keys", "keys": "cmd+r" } },
-        { "label": "Settings", "icon": "settings", "action": { "type": "keys", "keys": "cmd+comma" } }
       ]
     },
 

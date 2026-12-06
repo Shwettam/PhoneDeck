@@ -57,6 +57,111 @@ Nothing else is needed: no Python, no developer tools.
 - **Works on any network.** The QR code uses a private https link through Cloudflare's free tunnel, so it works even
   where devices can't see each other. On home Wi‑Fi, the faster same‑Wi‑Fi link is shown too.
 
+## How it works (architecture)
+
+PhoneDeck is a small client–server system. A Python server on the computer watches which app is in front,
+picks that app's buttons from `config.json` and pushes them to the phone over a WebSocket. The phone is a
+plain web page that draws the buttons and sends back which one was tapped. The server then performs the
+action through an OS-specific layer (macOS or Windows).
+
+```mermaid
+flowchart LR
+    subgraph Phone["📱 Phone (any browser)"]
+        UI["web/index.html<br/>button grid · sliders · themes<br/>vanilla JS, no framework"]
+    end
+
+    subgraph Net["Connection"]
+        LAN["Same Wi‑Fi<br/>ws://computer:8765"]
+        CF["Cloudflare quick tunnel<br/>wss://…trycloudflare.com"]
+    end
+
+    subgraph Computer["💻 Computer"]
+        Server["server.py<br/>Python · asyncio · aiohttp<br/>PIN auth · layouts · actions"]
+        Config[("config.json<br/>buttons per app<br/>hot-reloaded")]
+        subgraph OS["OS layer"]
+            Mac["macOS<br/>lsappinfo · JXA / CGEvent HID keys<br/>NSWorkspace · AppleScript"]
+            Win["Windows<br/>Win32 via ctypes · SendInput<br/>Core Audio (pycaw) · WMI"]
+        end
+        Shell["Menu-bar app (Swift) / PhoneDeck.exe<br/>starts the server, shows the QR code"]
+    end
+
+    UI <-->|JSON over WebSocket| LAN & CF
+    LAN & CF <--> Server
+    Config --> Server
+    Server --> Mac & Win
+    Shell --> Server
+```
+
+**What happens when you use it**
+
+```mermaid
+sequenceDiagram
+    participant P as Phone
+    participant S as server.py
+    participant O as OS layer
+    P->>S: open link from QR code, then {hello, PIN}
+    S-->>P: {auth ok} + layout for the app in front
+    loop every 0.35 s
+        S->>O: which app is in front?
+    end
+    O-->>S: user switched to Chrome
+    S-->>P: {layout: Chrome panel, key}
+    P->>S: {press: button 4, key}
+    S->>S: check the key (ignore taps meant for an old layout)
+    S->>O: run the action (e.g. press ⌘T)
+    O-->>S: done, or an error
+    S-->>P: {toast} only if something went wrong
+```
+
+- **Layouts** are pushed by the server; the phone never decides what a button does. It only sends the
+  button's index plus a fingerprint (CRC32) of the layout it was showing, so a tap that lands just as the
+  screen changes is ignored instead of firing the wrong action.
+- **Sliders** (volume, brightness) stream about 12 updates a second while dragging; the server applies only
+  the newest value, and pushes changes made on the computer itself back to the phone.
+- **The Apps and Recent pages** are built live from the system: installed apps (Applications folders or the
+  Start menu, filtered to skip uninstallers, updaters and runtimes) and running windows.
+- **Connections:** the QR code uses an https link through a Cloudflare quick tunnel, so it works even on
+  networks that keep devices apart; on home Wi‑Fi the faster direct link is offered too.
+
+**How a release reaches users**
+
+```mermaid
+flowchart LR
+    Tag["git push tag v1.x"] --> GA["GitHub Actions"]
+    GA --> WinJob["windows-latest<br/>PyInstaller → PhoneDeck.exe<br/>(+ cloudflared)"]
+    GA --> MacJob["macos-latest<br/>swiftc menu-bar app + bundled Python<br/>+ cloudflared → PhoneDeck.dmg"]
+    WinJob & MacJob --> Rel["GitHub Release"]
+    Rel --> Site["Website (GitHub Pages)<br/>/releases/latest/download/…"]
+    Rel --> Readme["README download links"]
+```
+
+### Tech stack
+
+| Part | Built with |
+|---|---|
+| Phone UI | HTML, CSS, vanilla JavaScript (old-browser-safe), WebSocket, home-screen web-app tags |
+| Server | Python 3, `asyncio`, `aiohttp` (HTTP + WebSocket), `qrcode` |
+| macOS layer | `lsappinfo`, JXA/AppleScript, CGEvent HID key events, NSWorkspace, DisplayServices |
+| Windows layer | Win32 API via `ctypes` (SendInput, EnumWindows), Core Audio via `pycaw`, WMI brightness |
+| Mac app | Swift (AppKit menu-bar app), bundled relocatable Python (python-build-standalone) |
+| Windows app | PyInstaller one-file executable |
+| Networking | LAN WebSocket, Cloudflare quick tunnel (`cloudflared`) |
+| CI/CD | GitHub Actions → GitHub Releases; website on GitHub Pages |
+
+### Engineering highlights
+
+- **Real-time, app-aware UI:** the server detects the front app (and even the open web page, e.g. Netflix)
+  and pushes a matching panel within a fraction of a second.
+- **Cross-platform with one phone UI:** platform-neutral server logic, with a thin OS layer per platform.
+- **Works on restrictive networks:** a Cloudflare tunnel bridges client-isolated Wi‑Fi; requests through it
+  keep the visitor's real address, so the computer-only admin endpoints stay private.
+- **Secure by design:** 6-digit PIN with constant-time comparison, per-address lockout after 5 wrong tries,
+  localhost-only admin with a CSRF header, and an allow-list of actions (no shell commands).
+- **Zero-setup installs:** the Mac app ships its own checksum-pinned Python and walks a new user through the
+  Accessibility and firewall permissions; the Windows exe needs nothing installed.
+- **Reproducible releases:** one tag builds and publishes both platforms, and the website always serves the
+  latest version.
+
 ## Security
 
 - A **6-digit PIN** is needed to connect (it's built into the QR code).

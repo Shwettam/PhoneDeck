@@ -512,25 +512,6 @@
       ]
     },
 
-    "claude.exe": {
-      "title": "Claude",
-      "columns": 4,
-      "buttons": [
-        { "label": "New Chat", "icon": "plus", "color": "#1f3a5f", "action": { "type": "keys", "keys": "ctrl+n" } },
-        { "label": "Search Chats", "icon": "search", "action": { "type": "keys", "keys": "ctrl+k" } },
-        { "label": "Send", "icon": "send", "color": "#1f3a5f", "action": { "type": "keys", "keys": "enter" } },
-        { "label": "New Line", "icon": "enter", "action": { "type": "keys", "keys": "shift+enter" } },
-        { "label": "Stop", "icon": "stop", "color": "#5a1d22", "action": { "type": "keys", "keys": "escape" } },
-        { "label": "Copy", "icon": "copy", "action": { "type": "keys", "keys": "ctrl+c" } },
-        { "label": "Paste", "icon": "paste", "action": { "type": "keys", "keys": "ctrl+v" } },
-        { "label": "Undo", "icon": "undo", "action": { "type": "keys", "keys": "ctrl+z" } },
-        { "label": "Zoom In", "icon": "zoom-in", "action": { "type": "keys", "keys": "ctrl+plus" } },
-        { "label": "Zoom Out", "icon": "zoom-out", "action": { "type": "keys", "keys": "ctrl+minus" } },
-        { "label": "Reload", "icon": "refresh", "action": { "type": "keys", "keys": "ctrl+r" } },
-        { "label": "Settings", "icon": "settings", "action": { "type": "keys", "keys": "ctrl+comma" } }
-      ]
-    },
-
     "whatsapp.exe": {
       "title": "WhatsApp",
       "columns": 4,
