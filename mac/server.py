@@ -13,6 +13,7 @@ import os
 import plistlib
 import re
 import secrets
+import shutil
 import socket
 import subprocess
 import sys
@@ -999,6 +1000,55 @@ def device_name(request, data):
     return "Android phone" if "Android" in ua else "iPhone" if "iPhone" in ua else "Browser"
 
 
+# ---------------------------------------------------------------- link over the internet
+# Many shared Wi-Fi networks (campus, office, hotel) don't let devices reach each other. A free Cloudflare
+# tunnel gives an https link that works anyway: the phone and this computer both only connect out.
+TUNNEL_BIN = next((str(p) for p in (HERE / "cloudflared", HERE / "cloudflared.exe") if p.exists()), None) \
+    or shutil.which("cloudflared")
+TUNNEL_URL = re.compile(rb"https://[a-z0-9-]+\.trycloudflare\.com")
+tunnel_url = None
+
+
+async def run_tunnel():
+    global tunnel_url
+    if not TUNNEL_BIN or os.environ.get("DECK_TUNNEL") == "0":
+        return
+    while True:
+        try:  # (shares this console on Windows, so closing the window stops it too)
+            proc = await asyncio.create_subprocess_exec(
+                TUNNEL_BIN, "tunnel", "--no-autoupdate", "--url", f"http://127.0.0.1:{PORT}",
+                stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.PIPE)
+        except OSError as e:
+            print("ℹ️  Couldn't start the internet link:", e)
+            return
+        try:
+            async for line in proc.stderr:
+                m = TUNNEL_URL.search(line)
+                if m and tunnel_url != m.group().decode():
+                    tunnel_url = m.group().decode()
+                    print_banner()  # the QR code now uses the internet link
+            await proc.wait()
+        finally:
+            if proc.returncode is None:
+                proc.terminate()
+        tunnel_url = None
+        await asyncio.sleep(15)  # offline, or Cloudflare unreachable: try again
+
+
+def phone_url():
+    """The internet link when it's up (works on any network), else the same-Wi-Fi link."""
+    lan = f"http://{local_ip()}:{PORT}/?pin={deck.pin}"
+    return f"{tunnel_url}/?pin={deck.pin}" if tunnel_url else lan
+
+
+def client_ip(request):
+    # Through the internet link every request arrives from this computer; Cloudflare passes on the real
+    # address. Only trusted on requests that really come from the local tunnel, so nobody can fake it.
+    if request.remote in ("127.0.0.1", "::1") and "Cf-Connecting-Ip" in request.headers:
+        return request.headers["Cf-Connecting-Ip"]
+    return request.remote
+
+
 def new_pin():
     """Kicked-out phones remember the old PIN, so a disconnect also changes it."""
     deck.pin = f"{secrets.randbelow(10**6):06d}"
@@ -1009,14 +1059,14 @@ def new_pin():
 def is_local(request):
     # Only this computer may manage phones. The custom header stops other websites
     # in your browser from sending these requests.
-    return request.remote in ("127.0.0.1", "::1") and (
+    return client_ip(request) in ("127.0.0.1", "::1") and (
         request.method == "GET" or request.headers.get("X-PhoneDeck") == "1")
 
 
 async def admin_clients(request):
     if not is_local(request):
         raise web.HTTPForbidden()
-    return web.json_response({"url": f"http://{local_ip()}:{PORT}/?pin={deck.pin}",
+    return web.json_response({"url": phone_url(),
                               "phones": list(deck.clients.values())})
 
 
@@ -1074,6 +1124,7 @@ async def ws_handler(request):
     ws = web.WebSocketResponse(heartbeat=20)
     await ws.prepare(request)
     authed = False
+    ip = client_ip(request)
     async for msg in ws:
         if msg.type != WSMsgType.TEXT:
             continue
@@ -1083,20 +1134,20 @@ async def ws_handler(request):
             continue
         kind = data.get("type")
         if not authed:
-            if locked_out(request.remote):
+            if locked_out(ip):
                 await ws.send_json({"type": "auth", "ok": False, "locked": True})
                 await ws.close()
             elif kind == "hello" and secrets.compare_digest(str(data.get("pin", "")), deck.pin):
                 authed = True
-                pin_failures.pop(request.remote, None)
+                pin_failures.pop(ip, None)
                 info = {"id": secrets.token_hex(4), "name": device_name(request, data),
-                        "ip": request.remote, "since": time.strftime("%H:%M")}
+                        "ip": ip, "since": time.strftime("%H:%M")}
                 deck.clients[ws] = info
                 await deck.send(ws, {"type": "auth", "ok": True})
                 await deck.send(ws, await deck.layout_message())
                 print(f"📱 Phone connected: {info['name']} ({info['ip']})")
             else:
-                wrong_pin(request.remote)
+                wrong_pin(ip)
                 await ws.send_json({"type": "auth", "ok": False})
                 await ws.close()
             continue
@@ -1148,16 +1199,22 @@ async def on_startup(app):
     app["installed"] = asyncio.create_task(deck.watch_installed())
     app["media"] = asyncio.create_task(deck.track_media())
     app["site"] = asyncio.create_task(deck.track_site())
+    app["tunnel"] = asyncio.create_task(run_tunnel())
+
+
+async def on_cleanup(app):
+    app["tunnel"].cancel()  # stops cloudflared too
 
 
 def print_banner():
-    ip = local_ip()
-    url = f"http://{ip}:{PORT}/?pin={deck.pin}"
+    url = phone_url()
     print("\n==============================================")
     print("  PhoneDeck is running")
     print("==============================================")
     print(f"  On your phone, open:  {url}")
     print(f"  (PIN: {deck.pin})")
+    if tunnel_url:  # (this line must not start with "open:": the Mac app reads the link from that line)
+        print(f"  Same Wi-Fi link, faster if your network allows it:  http://{local_ip()}:{PORT}/?pin={deck.pin}")
     try:
         import qrcode
         qr = qrcode.QRCode(border=1)
@@ -1184,6 +1241,7 @@ def main():
     app.router.add_get("/icon/{name}.png", icon)
     app.router.add_static("/static/", WEB_DIR)
     app.on_startup.append(on_startup)
+    app.on_cleanup.append(on_cleanup)
     print_banner()
     web.run_app(app, host="0.0.0.0", port=PORT, print=None)
 

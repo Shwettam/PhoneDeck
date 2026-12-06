@@ -34,7 +34,8 @@ Nothing else is needed: no Python, no developer tools.
 1. Start PhoneDeck on your computer.
    - **Mac:** a grid icon appears in the menu bar. Click it to see the QR code.
    - **Windows:** a window opens with the QR code. Keep it open while you use PhoneDeck.
-2. Make sure the phone and the computer are on the **same Wi‑Fi**.
+2. Connect the phone to the internet. Any Wi‑Fi or mobile data works, including campus, office and hotel Wi‑Fi
+   that keeps devices apart: PhoneDeck links them through a secure Cloudflare connection.
 3. Scan the QR code with the phone's camera. The deck opens in the phone's browser. Tap once to go full screen.
 4. Allow the one-time permission so the buttons can press keys:
    - **Mac:** System Settings → Privacy & Security → **Accessibility** → switch on **PhoneDeck**.
@@ -53,6 +54,8 @@ Nothing else is needed: no Python, no developer tools.
 - **Netflix panel.** Play/Pause, ±10 s, Skip Intro, Full Screen and volume (on Mac also Episodes and Next Episode).
 - **Themes.** Dark, Light, Black & white and Coder, from the palette button on the phone.
 - **Portrait and landscape**, laid out to fit any phone.
+- **Works on any network.** The QR code uses a private https link through Cloudflare's free tunnel, so it works even
+  where devices can't see each other. On home Wi‑Fi, the faster same‑Wi‑Fi link is shown too.
 
 ## Security
 
@@ -62,6 +65,8 @@ Nothing else is needed: no Python, no developer tools.
 - See and disconnect phones from the Mac's menu bar or `http://localhost:8765/admin` on the computer.
   Disconnecting changes the PIN.
 - After 5 wrong PINs, that address is locked out for 60 seconds.
+- The internet link is a random, unlisted address that changes every time PhoneDeck starts, and it still needs the PIN.
+  To turn it off, start PhoneDeck with `DECK_TUNNEL=0`.
 
 ## Change the buttons
 
@@ -99,6 +104,7 @@ git clone https://github.com/Shwettam/PhoneDeck.git
 3. When the Firewall asks, tick **Private networks** and click **Allow**.
 
 Scan the QR code with your phone, as in [Get started](#get-started). Keep the window open while you use it.
+Run from the code, PhoneDeck uses the same‑Wi‑Fi link unless [cloudflared](https://github.com/cloudflare/cloudflared) is installed.
 
 ## Build the apps
 

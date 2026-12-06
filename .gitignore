@@ -3,6 +3,7 @@
 /PhoneDeck.exe
 build/
 mac/.cache/
+windows/cloudflared-*.exe
 # Python
 __pycache__/
 .venv/

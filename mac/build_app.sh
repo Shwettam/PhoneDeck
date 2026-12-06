@@ -25,6 +25,17 @@ echo "$PY_SHA  .cache/$PY_TGZ" | shasum -a 256 -c - >/dev/null || { rm -f ".cach
 tar -xzf ".cache/$PY_TGZ" -C "$APP/Contents/Resources"  # -> Resources/python
 "$APP/Contents/Resources/python/bin/python3" -m pip install -q --no-cache-dir --disable-pip-version-check -r requirements.txt
 
+echo "Adding cloudflared (the internet link for Wi-Fi networks that keep devices apart)…"
+CF_VER="2026.12.0"
+CF_TGZ="cloudflared-darwin-arm64.tgz"
+CF_SHA="95b34a85e06aa1d11e3b62fc305fa41078f33db0774f9c6ef5a298f52b1ba9dc"  # of the program inside, as Cloudflare publishes it
+if [ ! -f ".cache/$CF_VER-$CF_TGZ" ]; then
+  curl -fL -o ".cache/$CF_VER-$CF_TGZ.part" "https://github.com/cloudflare/cloudflared/releases/download/$CF_VER/$CF_TGZ"
+  mv ".cache/$CF_VER-$CF_TGZ.part" ".cache/$CF_VER-$CF_TGZ"
+fi
+tar -xzf ".cache/$CF_VER-$CF_TGZ" -C "$APP/Contents/Resources/deck"  # -> deck/cloudflared
+echo "$CF_SHA  $APP/Contents/Resources/deck/cloudflared" | shasum -a 256 -c - >/dev/null || { rm -f ".cache/$CF_VER-$CF_TGZ"; echo "cloudflared download is damaged; run again."; exit 1; }
+
 echo "Making the icon…"
 swift macapp/make_icon.swift build/icon.png
 for s in 16 32 128 256 512; do
