@@ -223,11 +223,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let fm = FileManager.default
         try fm.createDirectory(at: data, withIntermediateDirectories: true)
         let stamp = { (dir: URL) in try? String(contentsOf: dir.appendingPathComponent("VERSION"), encoding: .utf8) }
+        let config = data.appendingPathComponent("config.json")
         if stamp(deck) == nil || stamp(deck) != stamp(bundled) {  // first run, or a newer PhoneDeck was installed
+            // Buttons the user never edited follow the new version's defaults; edited ones are kept.
+            let untouched = fm.contentsEqual(atPath: config.path, andPath: deck.appendingPathComponent("config.json").path)
             try? fm.removeItem(at: deck)
             try fm.copyItem(at: bundled, to: deck)
+            if untouched { try? fm.removeItem(at: config) }
         }
-        let config = data.appendingPathComponent("config.json")
         if !fm.fileExists(atPath: config.path) {
             try fm.copyItem(at: deck.appendingPathComponent("config.json"), to: config)
         }
