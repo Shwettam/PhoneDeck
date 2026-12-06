@@ -3,7 +3,7 @@
 The buttons change automatically to match the app you're using on your Mac.
 
 ## Install (once)
-1. Download **PhoneDeck.dmg** from the [Releases page](https://github.com/Shwettam/PhoneDeck/releases), open it and drag **PhoneDeck** onto **Applications**.
+1. Download **PhoneDeck.dmg** from the [PhoneDeck website](https://shwettam.github.io/PhoneDeck-Website/) (or the [Releases page](https://github.com/Shwettam/PhoneDeck/releases)), open it and drag **PhoneDeck** onto **Applications**.
 2. Open PhoneDeck from Applications or Launchpad. A grid icon appears in the **menu bar** (top right).
    Nothing else to install: PhoneDeck carries its own Python.
    If macOS says it "can't be opened" or "can't be checked", go to **System Settings → Privacy & Security** and click **Open Anyway**.

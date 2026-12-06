@@ -2,11 +2,21 @@
 
 **Put your old or spare phone to work as a wireless Stream Deck for your Mac or Windows PC.**
 
+**[Website and one-click download → shwettam.github.io/PhoneDeck-Website](https://shwettam.github.io/PhoneDeck-Website/)**
+
+[![Downloads](https://img.shields.io/github/downloads/Shwettam/PhoneDeck/total?label=downloads)](https://github.com/Shwettam/PhoneDeck/releases)
+[![Latest release](https://img.shields.io/github/v/release/Shwettam/PhoneDeck?label=latest)](https://github.com/Shwettam/PhoneDeck/releases/latest)
+
 PhoneDeck shows a grid of big buttons on your phone. The buttons change by themselves to match the app you're using
 on your computer: Chrome buttons while you browse, Premiere Pro buttons while you edit, Netflix controls while you watch.
 Any phone works, Android or iPhone, with nothing to install on it: the deck is a web page in the phone's browser.
 
 ## Download
+
+The easiest way: open the **[PhoneDeck website](https://shwettam.github.io/PhoneDeck-Website/)** and click **Download**. It picks the right file
+for your computer (Mac or Windows) in one click, and shows a short video of PhoneDeck in action.
+
+Or download the file directly:
 
 | Computer | File | Install |
 |---|---|---|
@@ -68,15 +78,34 @@ Put the phone on a stand, keep it plugged in, then:
 - **iPhone:** set Settings → Display & Brightness → **Auto-Lock → Never**, add the page with Safari's
   **Share → Add to Home Screen**, and lock the phone to it with **Guided Access** (Settings → Accessibility).
 
-## Build it yourself
+## Run it from the source code
+
+Only needed if you want to change PhoneDeck itself. To just use it, [download it](#download).
+
+```
+git clone https://github.com/Shwettam/PhoneDeck.git
+```
+
+**Mac** (needs Python 3; if it's missing, macOS offers to install Apple's developer tools)
+1. Open the `PhoneDeck/mac` folder and double-click **Start PhoneDeck.command**
+   (or run `./"Start PhoneDeck.command"` in Terminal).
+2. The first run sets up its own Python packages, which takes about a minute. Then it prints a QR code.
+3. Allow **Terminal** under System Settings → Privacy & Security → **Accessibility**, so the buttons can press keys.
+
+**Windows** (needs Python 3 from [python.org](https://www.python.org/downloads/windows/), with **Add python.exe to PATH** ticked)
+1. Open the `PhoneDeck\windows` folder and double-click **Start PhoneDeck.bat**.
+2. The first run sets up its own Python packages, which takes about a minute. Then the window shows a QR code.
+3. When the Firewall asks, tick **Private networks** and click **Allow**.
+
+Scan the QR code with your phone, as in [Get started](#get-started). Keep the window open while you use it.
+
+## Build the apps
 
 | | How | Output |
 |---|---|---|
 | Mac | `./mac/build_app.sh` (needs Xcode command line tools) | `PhoneDeck.dmg` |
 | Windows | double-click `windows\Build PhoneDeck.exe.bat` (needs Python) | `PhoneDeck.exe` |
 | Both | push a tag like `v1.0.1`: GitHub Actions builds both and publishes a release | Releases page |
-
-To run straight from the code instead: `mac/Start PhoneDeck.command` or `windows\Start PhoneDeck.bat`.
 
 ```
 PhoneDeck/

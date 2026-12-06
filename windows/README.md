@@ -3,7 +3,7 @@
 The buttons change automatically to match the app you're using on your PC.
 
 ## The easy way: PhoneDeck.exe
-1. Download **PhoneDeck.exe** from the [Releases page](https://github.com/Shwettam/PhoneDeck/releases).
+1. Download **PhoneDeck.exe** from the [PhoneDeck website](https://shwettam.github.io/PhoneDeck-Website/) (or the [Releases page](https://github.com/Shwettam/PhoneDeck/releases)).
    (Or build it yourself: double-click **Build PhoneDeck.exe.bat**. It needs Python and internet once and puts
    **PhoneDeck.exe** in the outer PhoneDeck folder. The finished exe doesn't need Python.)
 2. Put **PhoneDeck.exe** anywhere, for example on the Desktop, and double-click it. If Windows says "Windows protected
