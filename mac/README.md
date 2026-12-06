@@ -1,4 +1,4 @@
-# PhoneDeck: your old Android phone as a Stream Deck for your Mac
+# PhoneDeck: your old or spare phone as a Stream Deck for your Mac
 
 The buttons change automatically to match the app you're using on your Mac.
 
@@ -44,13 +44,16 @@ Play/Pause, Back/Forward 10s, Skip Intro, Episodes, Next Episode, Full Screen, M
 - After 5 wrong PINs, that address is blocked for 60 seconds.
 
 ## Make the phone a dedicated deck
-On the phone:
+On an **Android** phone:
 1. **Settings → Display → Screen timeout**: set it to the longest option. Or turn on
    **Developer options → Stay awake** (the screen stays on while charging).
 2. In Chrome, open the PhoneDeck page, then use **⋮ → Add to Home screen**.
 3. Turn on **App pinning**. It's under Settings → Security, and the name varies by phone. Open PhoneDeck and pin it.
    The phone is now locked to PhoneDeck until you unpin it.
 4. Put it on a stand and keep it plugged in.
+
+On an **iPhone**: Settings → Display & Brightness → **Auto-Lock → Never**; in Safari, **Share → Add to Home Screen**;
+then lock it to PhoneDeck with **Guided Access** (Settings → Accessibility → Guided Access, triple-click the side button).
 
 ## Changing buttons
 All buttons live in **config.json** (menu bar → **Edit buttons (config.json)…**). You don't need to touch any other file.

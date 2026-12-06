@@ -1,10 +1,10 @@
 # PhoneDeck
 
-**Turn an old Android phone into a wireless Stream Deck for your Mac or Windows PC.**
+**Put your old or spare phone to work as a wireless Stream Deck for your Mac or Windows PC.**
 
 PhoneDeck shows a grid of big buttons on your phone. The buttons change by themselves to match the app you're using
 on your computer: Chrome buttons while you browse, Premiere Pro buttons while you edit, Netflix controls while you watch.
-Nothing to install on the phone. It's a web page in Chrome.
+Any phone works, Android or iPhone, with nothing to install on it: the deck is a web page in the phone's browser.
 
 ## Download
 
@@ -25,7 +25,7 @@ Nothing else is needed: no Python, no developer tools.
    - **Mac:** a grid icon appears in the menu bar. Click it to see the QR code.
    - **Windows:** a window opens with the QR code. Keep it open while you use PhoneDeck.
 2. Make sure the phone and the computer are on the **same Wi‑Fi**.
-3. Scan the QR code with the phone's camera. The deck opens in Chrome. Tap once to go full screen.
+3. Scan the QR code with the phone's camera. The deck opens in the phone's browser. Tap once to go full screen.
 4. Allow the one-time permission so the buttons can press keys:
    - **Mac:** System Settings → Privacy & Security → **Accessibility** → switch on **PhoneDeck**.
    - **Windows:** when the Firewall asks, tick **Private networks** and click **Allow**.
@@ -61,8 +61,12 @@ The full button reference is in the [Mac guide](mac/README.md) and the [Windows 
 
 ## Make the phone a dedicated deck
 
-On the phone: set the screen to stay awake while charging (Developer options → **Stay awake**), use Chrome's
-**⋮ → Add to Home screen**, turn on **App pinning**, and put it on a stand plugged in.
+Put the phone on a stand, keep it plugged in, then:
+
+- **Android:** turn on Developer options → **Stay awake**, add the page with Chrome's **⋮ → Add to Home screen**,
+  and lock the phone to it with **App pinning**.
+- **iPhone:** set Settings → Display & Brightness → **Auto-Lock → Never**, add the page with Safari's
+  **Share → Add to Home Screen**, and lock the phone to it with **Guided Access** (Settings → Accessibility).
 
 ## Build it yourself
 

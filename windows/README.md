@@ -1,4 +1,4 @@
-# PhoneDeck for Windows: your old Android phone as a Stream Deck for your PC
+# PhoneDeck for Windows: your old or spare phone as a Stream Deck for your PC
 
 The buttons change automatically to match the app you're using on your PC.
 
@@ -19,7 +19,7 @@ The buttons change automatically to match the app you're using on your PC.
    - The first run takes about a minute to set up.
 2. The first time, Windows Firewall asks about Python. Tick **Private networks** and click **Allow**.
    Without this, the phone can't connect.
-3. The window shows a **QR code**. Scan it with the phone's camera, or type the address into Chrome on the phone.
+3. The window shows a **QR code**. Scan it with the phone's camera, or type the address into the phone's browser.
 4. Tap the screen once to go full screen.
 
 Phone and PC must be on the **same Wi‑Fi**. Keep the PhoneDeck window open while you use it.
@@ -41,11 +41,14 @@ Phone and PC must be on the **same Wi‑Fi**. Keep the PhoneDeck window open whi
 - After 5 wrong PINs, that address is blocked for 60 seconds.
 
 ## Make the phone a dedicated deck
-On the phone:
+On an **Android** phone:
 1. Turn on **Developer options → Stay awake** (the screen stays on while charging).
 2. In Chrome, open the PhoneDeck page, then use **⋮ → Add to Home screen**.
 3. Turn on **App pinning** (Settings → Security; the name varies by phone). Open PhoneDeck and pin it.
 4. Put it on a stand and keep it plugged in.
+
+On an **iPhone**: Settings → Display & Brightness → **Auto-Lock → Never**; in Safari, **Share → Add to Home Screen**;
+then lock it to PhoneDeck with **Guided Access** (Settings → Accessibility → Guided Access, triple-click the side button).
 
 ## What's on the phone
 - **Main panel (Windows)**: Search, Copilot, Task View, Screenshot (Snipping Tool), Record Screen, Copy, Paste, Undo,
